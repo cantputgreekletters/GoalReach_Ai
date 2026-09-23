@@ -6,7 +6,7 @@
 #define GRID_SIZE 20
 #define GRID_LENGTH 32
 
-#define Player Vector2
+#define Player GridCoords
 #define PlayerColor BLUE
 
 typedef enum {
@@ -23,6 +23,14 @@ typedef struct
     unsigned int x;
     unsigned int y;
 } GridCoords;
+
+typedef enum {
+    MOVE_NONE,
+    MOVE_NORTH,
+    MOVE_SOUTH,
+    MOVE_EAST,
+    MOVE_WEST
+} Move;
 
 Color MapObjectColor(MAP_OBJECT obj)
 {
@@ -122,7 +130,15 @@ void DrawSimulationGrid()
 
 void DrawPlayer(Player * player)
 {
-    DrawCircle(player->x, player->y, GRID_SIZE / 2, BLUE);
+    DrawCircle(
+        player->x * GRID_SIZE + GRID_SIZE / 2, 
+        player->y * GRID_SIZE + GRID_SIZE / 2, 
+        GRID_SIZE / 2, BLUE);
+}
+
+void RandomizeObstacles()
+{
+    //TODO RandomizeObstacles
 }
 
 void InitSimulation()
@@ -133,6 +149,42 @@ void InitSimulation()
     }
     
     SIMULATION_MAP[3][5] = MAP_OBJECT_GOAL;
+}
+
+void MovePlayer(Player * player, Move move)
+{
+    //Not possible moves (going out of bounds)
+    if
+    (
+        (player->x == GRID_LENGTH - 1 && move == MOVE_EAST)
+        ||
+        (player->x == 0 && move == MOVE_WEST)
+        ||
+        (player->y == GRID_LENGTH - 1 && move == MOVE_SOUTH)
+        ||
+        (player->y == 0 && move == MOVE_NORTH)
+    )
+    {
+        return;
+    }
+
+    switch (move)
+    {
+    case MOVE_NORTH:
+        player->y -= 1;
+        break;
+    case MOVE_SOUTH:
+        player->y += 1;
+        break;
+    case MOVE_WEST:
+        player->x -= 1;
+        break;
+    case MOVE_EAST:
+        player->x += 1;
+        break;
+    default:
+        break;
+    }
 }
 
 #endif // __GRAPHICS_H__

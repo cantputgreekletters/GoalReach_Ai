@@ -1,6 +1,16 @@
 #if !defined(__AGENT_H__)
 #define __AGENT_H__
 
+/*
+The amount of agents for each run.
+*/
+#define AGENT_COUNT 10
+
+/*
+How long a run can last before it is forced to fail (in seconds).
+*/
+#define RUN_LENGTH 30
+
 typedef struct
 {
     float agent_pos_x;
