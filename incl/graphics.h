@@ -6,6 +6,8 @@
 #define GRID_SIZE 20
 #define GRID_LENGTH 32
 
+#define OBSTACLE_COUNTER 32
+
 #define Player GridCoords
 #define PlayerColor BLUE
 
@@ -141,14 +143,27 @@ void RandomizeObstacles()
     //TODO RandomizeObstacles
 }
 
-void InitSimulation()
+void GenerateObstacles()
 {
-    for (unsigned int i = 0; i < GRID_LENGTH; i++)
+    unsigned int counter = 0u;
+    unsigned int x,y;
+    while (counter < OBSTACLE_COUNTER)
     {
-        SIMULATION_MAP[i][i] = MAP_OBJECT_OBSTACLE;
+        // n in [1, G_L - 2] so the first last rows are completely free so the player and goal can be placed easily.
+        x = GetRandomValue(1, GRID_LENGTH - 2);
+        y = GetRandomValue(1, GRID_LENGTH - 2);
+
+        if(SIMULATION_MAP[y][x] != MAP_OBJECT_NULL) continue;
+        SIMULATION_MAP[y][x] = MAP_OBJECT_OBSTACLE;
+        counter ++;
     }
     
-    SIMULATION_MAP[3][5] = MAP_OBJECT_GOAL;
+}
+
+void InitSimulation()
+{
+    //TODO add goal
+    GenerateObstacles();
 }
 
 void MovePlayer(Player * player, Move move)
