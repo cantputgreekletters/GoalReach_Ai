@@ -22,19 +22,23 @@ void DrawTelemetry()
 void Mainloop()
 {
     InitWindow(WindowSize + 100, WindowSize, "Test");
-    Player player;
-    player.x = 5;
-    player.y = 6;
     if(SEED_MODE_ACTIVE) 
     {
         SetRandomSeed(SELECTED_SEED);
         TraceLog(LOG_INFO, "Selected seed: %d", SELECTED_SEED);
     }
     InitSimulation();
+    Player player;
+    player = PlayerStartingPosition;
     while (!WindowShouldClose())
     {
         //Update
         steps ++;
+        if(IsKeyPressed(KEY_R))
+        {
+            RestartSimulation();
+            player = PlayerStartingPosition;
+        }
         //
         BeginDrawing();
         ClearBackground(BLACK);

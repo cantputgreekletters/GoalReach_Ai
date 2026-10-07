@@ -11,6 +11,7 @@
 #define Player GridCoords
 #define PlayerColor BLUE
 
+
 typedef enum {
     MAP_OBJECT_NULL,
     MAP_OBJECT_GOAL,
@@ -25,6 +26,8 @@ typedef struct
     unsigned int x;
     unsigned int y;
 } GridCoords;
+
+GridCoords PlayerStartingPosition;
 
 typedef enum {
     MOVE_NONE,
@@ -167,8 +170,15 @@ void GenerateObstacles()
     
 }
 
+void InitPlayerStartPosition()
+{
+    PlayerStartingPosition.y = GRID_LENGTH - 1;
+    PlayerStartingPosition.x = GetRandomValue(0, GRID_LENGTH - 1);
+}
+
 void InitSimulation()
 {
+    InitPlayerStartPosition();
     SIMULATION_MAP[0][GetRandomValue(0, GRID_LENGTH - 1)] = MAP_OBJECT_GOAL;
     GenerateObstacles();
 }
@@ -178,6 +188,7 @@ void RestartSimulation()
     ClearSimulationMap();
     InitSimulation();
 }
+
 
 void MovePlayer(Player * player, Move move)
 {
