@@ -138,9 +138,16 @@ void DrawPlayer(Player * player)
         GRID_SIZE / 2, BLUE);
 }
 
-void RandomizeObstacles()
+void ClearSimulationMap()
 {
-    //TODO RandomizeObstacles
+    for (unsigned int i = 0; i < GRID_LENGTH; i++)
+    {
+        for (unsigned int j = 0; j < GRID_LENGTH; j++)
+        {
+            SIMULATION_MAP[i][j] = MAP_OBJECT_NULL;
+        }
+    }
+    
 }
 
 void GenerateObstacles()
@@ -162,8 +169,14 @@ void GenerateObstacles()
 
 void InitSimulation()
 {
-    //TODO add goal
+    SIMULATION_MAP[0][GetRandomValue(0, GRID_LENGTH - 1)] = MAP_OBJECT_GOAL;
     GenerateObstacles();
+}
+
+void RestartSimulation()
+{
+    ClearSimulationMap();
+    InitSimulation();
 }
 
 void MovePlayer(Player * player, Move move)

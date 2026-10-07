@@ -25,5 +25,10 @@ typedef struct
     float obj_dist_west;
 } AgentInputData;
 
+//DEEP Q LEARNING
+/*
+
+*/
+
 
 #endif // __AGENT_H__
