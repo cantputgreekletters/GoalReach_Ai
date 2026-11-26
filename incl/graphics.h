@@ -189,8 +189,10 @@ void RestartSimulation()
     InitSimulation();
 }
 
-
-void MovePlayer(Player * player, Move move)
+/*
+Returns true if it could make the move and false if it could not.
+*/
+bool MovePlayer(Player * player, Move move)
 {
     //Not possible moves (going out of bounds)
     if
@@ -204,8 +206,10 @@ void MovePlayer(Player * player, Move move)
         (player->y == 0 && move == MOVE_NORTH)
     )
     {
-        return;
+        return false;
     }
+
+    //TODO add a check if there is an obstacle on the map.
 
     switch (move)
     {
@@ -224,6 +228,8 @@ void MovePlayer(Player * player, Move move)
     default:
         break;
     }
+
+    return true;
 }
 
 #endif // __GRAPHICS_H__

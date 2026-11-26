@@ -2,11 +2,16 @@
 #include <raylib.h>
 #include "graphics.h"
 
-int steps = 0;
+#define MAX_STEPS_PER_GENERATION 2500
+
+unsigned int steps = 0u;
+unsigned int generations = 0u;
 int WindowSize = 32 * 20;
 
 bool SEED_MODE_ACTIVE = false;
 unsigned int SELECTED_SEED;
+
+Player player;
 
 void DrawTelemetry()
 {
@@ -17,6 +22,27 @@ void DrawTelemetry()
         16,
         WHITE
     );
+
+    DrawText(
+        TextFormat("Generations: %d", generations),
+        WindowSize,
+        16,
+        8,
+        WHITE
+    );
+}
+
+void UpdateSimulation()
+{
+    steps ++;
+    //temp
+    if(steps == MAX_STEPS_PER_GENERATION)
+    {
+        RestartSimulation();
+        steps = 0u;
+        generations ++;
+        player = PlayerStartingPosition;
+    }
 }
 
 void Mainloop()
@@ -28,18 +54,18 @@ void Mainloop()
         TraceLog(LOG_INFO, "Selected seed: %d", SELECTED_SEED);
     }
     InitSimulation();
-    Player player;
     player = PlayerStartingPosition;
     while (!WindowShouldClose())
     {
-        //Update
-        steps ++;
+        // Update
+        UpdateSimulation();
+        //For deubgging
         if(IsKeyPressed(KEY_R))
         {
             RestartSimulation();
             player = PlayerStartingPosition;
         }
-        //
+        // \Update
         BeginDrawing();
         ClearBackground(BLACK);
         DrawSimulationGrid();
