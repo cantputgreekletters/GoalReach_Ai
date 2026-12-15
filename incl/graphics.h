@@ -8,8 +8,8 @@
 
 #define OBSTACLE_COUNTER 32
 
-#define Player GridCoords
-#define PlayerColor BLUE
+#define Agent GridCoords
+#define AgentColor BLUE
 
 
 typedef enum {
@@ -27,14 +27,15 @@ typedef struct
     unsigned int y;
 } GridCoords;
 
-GridCoords PlayerStartingPosition;
+
 
 typedef enum {
     MOVE_NONE,
     MOVE_NORTH,
     MOVE_SOUTH,
     MOVE_EAST,
-    MOVE_WEST
+    MOVE_WEST,
+    MOVE_LENGTH
 } Move;
 
 Color MapObjectColor(MAP_OBJECT obj)
@@ -133,13 +134,6 @@ void DrawSimulationGrid()
     }
 }
 
-void DrawPlayer(Player * player)
-{
-    DrawCircle(
-        player->x * GRID_SIZE + GRID_SIZE / 2, 
-        player->y * GRID_SIZE + GRID_SIZE / 2, 
-        GRID_SIZE / 2, BLUE);
-}
 
 void ClearSimulationMap()
 {
@@ -170,15 +164,11 @@ void GenerateObstacles()
     
 }
 
-void InitPlayerStartPosition()
-{
-    PlayerStartingPosition.y = GRID_LENGTH - 1;
-    PlayerStartingPosition.x = GetRandomValue(0, GRID_LENGTH - 1);
-}
+
 
 void InitSimulation()
 {
-    InitPlayerStartPosition();
+    InitAgentStartPosition();
     SIMULATION_MAP[0][GetRandomValue(0, GRID_LENGTH - 1)] = MAP_OBJECT_GOAL;
     GenerateObstacles();
 }
@@ -187,49 +177,6 @@ void RestartSimulation()
 {
     ClearSimulationMap();
     InitSimulation();
-}
-
-/*
-Returns true if it could make the move and false if it could not.
-*/
-bool MovePlayer(Player * player, Move move)
-{
-    //Not possible moves (going out of bounds)
-    if
-    (
-        (player->x == GRID_LENGTH - 1 && move == MOVE_EAST)
-        ||
-        (player->x == 0 && move == MOVE_WEST)
-        ||
-        (player->y == GRID_LENGTH - 1 && move == MOVE_SOUTH)
-        ||
-        (player->y == 0 && move == MOVE_NORTH)
-    )
-    {
-        return false;
-    }
-
-    //TODO add a check if there is an obstacle on the map.
-
-    switch (move)
-    {
-    case MOVE_NORTH:
-        player->y -= 1;
-        break;
-    case MOVE_SOUTH:
-        player->y += 1;
-        break;
-    case MOVE_WEST:
-        player->x -= 1;
-        break;
-    case MOVE_EAST:
-        player->x += 1;
-        break;
-    default:
-        break;
-    }
-
-    return true;
 }
 
 #endif // __GRAPHICS_H__
