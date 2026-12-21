@@ -2,6 +2,7 @@
 #define __GRAPHICS_H__
 
 #include <raylib.h>
+#include <raymath.h>
 
 #define GRID_SIZE 20
 #define GRID_LENGTH 32
@@ -28,7 +29,6 @@ typedef struct
 } GridCoords;
 
 
-
 typedef enum {
     MOVE_NONE,
     MOVE_NORTH,
@@ -52,6 +52,13 @@ Color MapObjectColor(MAP_OBJECT obj)
     }
 
     return clr;
+}
+
+float GridDistance(GridCoords * from, GridCoords * to)
+{
+    float l = powf((float)from->x - (float)to->x, 2);
+    float r = powf((float)from->y - (float)to->y, 2);
+    return sqrtf(l + r);
 }
 
 Vector2 GridToGlobalCentered(unsigned int x, unsigned int y)

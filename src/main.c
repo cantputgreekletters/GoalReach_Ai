@@ -1,6 +1,7 @@
 
 #include <raylib.h>
 #include "graphics.h"
+#include "agent.h"
 
 #define MAX_STEPS_PER_GENERATION 2500
 
@@ -11,7 +12,8 @@ int WindowSize = 32 * 20;
 bool SEED_MODE_ACTIVE = false;
 unsigned int SELECTED_SEED;
 
-Player player;
+#define AGENT_AMOUNT 5
+Agent agents[AGENT_AMOUNT];
 
 void DrawTelemetry()
 {
@@ -30,6 +32,15 @@ void DrawTelemetry()
         8,
         WHITE
     );
+
+    //TODO Draw Episodes
+    //DrawText(
+    //    TextFormat("Episodes: %d", episodes),
+    //    WindowSize,
+    //    16,
+    //    16,
+    //    WHITE
+    //);
 }
 
 void UpdateSimulation()
@@ -41,7 +52,7 @@ void UpdateSimulation()
         RestartSimulation();
         steps = 0u;
         generations ++;
-        player = PlayerStartingPosition;
+        agent = AgentStartingPosition;
     }
 }
 
@@ -54,7 +65,11 @@ void Mainloop()
         TraceLog(LOG_INFO, "Selected seed: %d", SELECTED_SEED);
     }
     InitSimulation();
-    player = PlayerStartingPosition;
+    for (int i = 0; i < AGENT_AMOUNT; i++)
+    {
+        agents[i] = AgentStartingPosition;
+    }
+    
     while (!WindowShouldClose())
     {
         // Update
@@ -63,13 +78,19 @@ void Mainloop()
         if(IsKeyPressed(KEY_R))
         {
             RestartSimulation();
-            player = PlayerStartingPosition;
+            for (int i = 0; i < AGENT_AMOUNT; i++)
+            {
+                agents[i] = AgentStartingPosition;
+            }
         }
         // \Update
         BeginDrawing();
         ClearBackground(BLACK);
         DrawSimulationGrid();
-        DrawPlayer(&player);
+        for (int i = 0; i < AGENT_AMOUNT; i++)
+        {
+            DrawAgent(&(agents[i]));
+        }
         DrawTelemetry();
         EndDrawing();
     }
