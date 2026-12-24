@@ -13,6 +13,7 @@
 #define AgentColor BLUE
 
 
+
 typedef enum {
     MAP_OBJECT_NULL,
     MAP_OBJECT_GOAL,
@@ -27,7 +28,7 @@ typedef struct
     unsigned int x;
     unsigned int y;
 } GridCoords;
-
+GridCoords GoalPos;
 
 typedef enum {
     MOVE_NONE,
@@ -48,6 +49,10 @@ Color MapObjectColor(MAP_OBJECT obj)
         break;
     case MAP_OBJECT_OBSTACLE:
         clr = WHITE;
+        break;
+    case MAP_OBJECT_LENGTH:
+    case MAP_OBJECT_NULL:
+        clr = GREEN; //for debugging reasons.
         break;
     }
 
@@ -171,15 +176,26 @@ void GenerateObstacles()
     
 }
 
-
+//Foreward declaration.
+void InitAgentStartPosition();
 
 void InitSimulation()
 {
     InitAgentStartPosition();
-    SIMULATION_MAP[0][GetRandomValue(0, GRID_LENGTH - 1)] = MAP_OBJECT_GOAL;
+    int ran_x = GetRandomValue(0, GRID_LENGTH - 1);
+    SIMULATION_MAP[0][ran_x] = MAP_OBJECT_GOAL;
+    GoalPos.y = 0u;
+    GoalPos.x = (unsigned int)ran_x;
     GenerateObstacles();
 }
 
+/*
+Clears/restarts the:
+- simulation map.
+- agent position.
+- obstacles.
+- goal position.
+*/
 void RestartSimulation()
 {
     ClearSimulationMap();

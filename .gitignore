@@ -2,3 +2,6 @@ main
 test
 docs
 help.jpg
+train
+weights.txt
+episodes.txt
