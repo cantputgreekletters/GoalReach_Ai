@@ -4,9 +4,6 @@
 
 #define MAX_STEPS_PER_GENERATION 2500
 
-#define MAX_STEPS_PER_SECOND 100000
-#define MIN_STEPS_PER_SECOND 10
-
 #define STORED_EPISODES_AMOUNT 10000
 
 int stored_episodes[STORED_EPISODES_AMOUNT];
@@ -14,14 +11,6 @@ int stored_episodes[STORED_EPISODES_AMOUNT];
 unsigned int steps = 0u;
 unsigned int episodes = 1u;
 
-unsigned int steps_PS = MIN_STEPS_PER_SECOND;
-
-
-
-int WindowSize = 32 * 20;
-
-bool DRAW_WEIGHTS = true;
-bool DRAW_TELEMETRY = true;
 
 /*
 Ends the episode.
@@ -70,7 +59,7 @@ void Mainloop()
         agents[i] = AgentStartingPosition;
     }
     
-    while (episodes < STORED_EPISODES_AMOUNT)
+    while (episodes - 1 < STORED_EPISODES_AMOUNT)
     {
         UpdateSimulation();
         UpdateFlags();
@@ -134,9 +123,8 @@ void SaveWeights()
     MemFree(buffer);
 }
 
-int main(int argc, char * argv[])
+int main()
 {
-    ParseArgs(argc, argv);
     InitWeightsEmpty();
     Mainloop();
     SaveEpisodes();

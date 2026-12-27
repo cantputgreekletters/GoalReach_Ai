@@ -26,11 +26,6 @@ typedef struct
 
 }NeuralNetwork;
 
-float Sigmoid(float x)
-{
-    return 1.0f / (1.0 + expf(-x));
-}
-
 /*
 Applying weights and biases.
 */
@@ -70,18 +65,13 @@ void ForewardNN(NeuralNetwork * NN, float input[NN_INPUT_SIZE])
 }
 
 
-void BackwardDQN(
-    NeuralNetwork *NN,
-    float input[NN_INPUT_SIZE],
-    int action_idx,
-    float target
-)
+void BackwardDQN(NeuralNetwork *NN, float input[NN_INPUT_SIZE], int action_idx, float target)
 {
     float outputError[NN_OUTPUT_SIZE];
     float hiddenError[NN_LAYER_SIZE];
 
-    // 1. Calculate output errors.
-    // Linear output activation: derivative = 1.
+    // Calculate output errors.
+    // Linear output activation derivative = 1.
 
     for (int i = 0; i < NN_OUTPUT_SIZE; i++)
     {
@@ -91,7 +81,7 @@ void BackwardDQN(
     outputError[action_idx] =
         target - NN->output[action_idx];
 
-    // 2. Calculate hidden errors.
+    // Calculate hidden errors.
     // Do this BEFORE updating output weights!
 
     for (int i = 0; i < NN_LAYER_SIZE; i++)
@@ -109,7 +99,7 @@ void BackwardDQN(
         hiddenError[i] = error * (NN->hidden[i] > 0.0f ? 1.0f : 0.0f);
     }
 
-    // 3. Update output weights and biases.
+    // Update output weights and biases.
 
     for (int i = 0; i < NN_OUTPUT_SIZE; i++)
     {
@@ -117,7 +107,8 @@ void BackwardDQN(
         {
             int index = NN_INPUT_SIZE * NN_LAYER_SIZE
                       + i * NN_LAYER_SIZE + j;
-
+            
+            // negative (for gradient descent) of derivative of loss function.
             NN->weights[index] +=
                 NN_LEARNING_RATE *
                 outputError[i] *
@@ -128,7 +119,7 @@ void BackwardDQN(
             NN_LEARNING_RATE * outputError[i];
     }
 
-    // 4. Update hidden weights and biases.
+    // Update hidden layer weights and biases.
 
     for (int i = 0; i < NN_LAYER_SIZE; i++)
     {

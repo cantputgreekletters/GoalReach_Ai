@@ -13,3 +13,7 @@
 # Flags
 
 - -l, loads the weights (works only on the graphics one).
+
+# Python
+
+The python script is for those who can't read C. It will not be maintained and is unoptimal to say the least.

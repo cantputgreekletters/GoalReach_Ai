@@ -30,7 +30,6 @@ Agent agents[AGENT_COUNT];
 /*
 How long a run can last before it is forced to fail (in seconds).
 */
-#define RUN_LENGTH 30
 
 #define STATE_SIZE 8
 typedef struct
@@ -234,7 +233,6 @@ void ConvertState(AgentState * state_struct, float state_vector[STATE_SIZE])
 
 ActionSet RandomMove()
 {
-    //TODO maybe make it a macro
     return GetRandomValue(1, MOVE_LENGTH - 1);
 }
 
@@ -328,8 +326,9 @@ float CalculateReward(AgentState * previous_state, AgentState * current_state)
     R_goal = 100.f * is_done;
     if(is_done) APP_FLAG_ARRAY[APP_FLAG_SIM_TERMINAL] = true;
 
-    const float penalty_obstacle = -1;
+    const float penalty_obstacle = -1;//TODO maybe make it a macro
     const float safe_dist = 1.5f;
+    
     float min_dist = (float)GRID_LENGTH;
     const float dists[4] = 
     {
@@ -342,6 +341,7 @@ float CalculateReward(AgentState * previous_state, AgentState * current_state)
     {
         if(min_dist > dists[i]) min_dist = dists[i];
     }
+    
     const float term = safe_dist - min_dist;
     if(term > 0)
     {
