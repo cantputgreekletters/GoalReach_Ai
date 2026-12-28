@@ -271,6 +271,5 @@ int main(int argc, char * argv[])
         InitWeightsEmpty();
     }
     Mainloop();
-    //TODO on exit save steps per episode.
     return 0;
 }
