@@ -1,4 +1,15 @@
-
+<table>
+  <tr>
+    <td align="center">
+      <b>Model not trained</b><br>
+      <img src="gifs/not_trained.gif" width="400">
+    </td>
+    <td align="center">
+      <b>Model trained (10000 episodes)</b><br>
+      <img src="gifs/trained.gif" width="400">
+    </td>
+  </tr>
+</table>
 
 # Controls
 
