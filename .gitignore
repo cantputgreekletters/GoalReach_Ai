@@ -3,5 +3,6 @@ test
 docs
 help.jpg
 train
+fast_train
 weights.txt
 episodes.txt
